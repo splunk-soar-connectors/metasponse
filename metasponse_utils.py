@@ -49,14 +49,20 @@ class MetasponseUtils:
         """
         try:
             if not float(parameter).is_integer():
-                return action_result.set_status(phantom.APP_ERROR, consts.METASPONSE_ERROR_INVALID_INT_PARAM.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, consts.METASPONSE_ERROR_INVALID_INT_PARAM.format(key=key)
+                ), None
 
             parameter = int(parameter)
         except Exception:
-            return action_result.set_status(phantom.APP_ERROR, consts.METASPONSE_ERROR_INVALID_INT_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.METASPONSE_ERROR_INVALID_INT_PARAM.format(key=key)
+            ), None
 
         if not allow_zero and parameter == 0:
-            return action_result.set_status(phantom.APP_ERROR, consts.METASPONSE_ERROR_ZERO_INT_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.METASPONSE_ERROR_ZERO_INT_PARAM.format(key=key)
+            ), None
 
         return phantom.APP_SUCCESS, parameter
 
@@ -64,7 +70,9 @@ class MetasponseUtils:
         """Reject traversal-only identifiers and encode accepted path segments."""
         parameter = str(parameter)
         if parameter in {".", ".."}:
-            return action_result.set_status(phantom.APP_ERROR, consts.METASPONSE_ERROR_INVALID_ACTION_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.METASPONSE_ERROR_INVALID_ACTION_PARAM.format(key=key)
+            ), None
 
         return phantom.APP_SUCCESS, quote(parameter, safe="")
 
@@ -86,7 +94,9 @@ class MetasponseUtils:
                 elif len(e.args) == 1:
                     error_msg = e.args[0]
         except Exception as e:
-            self._connector.error_print(f"Error occurred while fetching exception information. Details: {e!s}")
+            self._connector.error_print(
+                f"Error occurred while fetching exception information. Details: {e!s}"
+            )
 
         if not error_code:
             error_text = f"Error message: {error_msg}"
@@ -100,7 +110,10 @@ class MetasponseUtils:
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, f"Empty response and no information in the header, Status Code: {response.status_code}"),
+            action_result.set_status(
+                phantom.APP_ERROR,
+                f"Empty response and no information in the header, Status Code: {response.status_code}",
+            ),
             None,
         )
 
@@ -126,7 +139,9 @@ class MetasponseUtils:
         # Large HTML pages may be returned by the wrong URLs.
         # Use default error message in place of large HTML page.
         if len(message) > 500:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, consts.METASPONSE_ERROR_HTML_RESPONSE))
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, consts.METASPONSE_ERROR_HTML_RESPONSE)
+            )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message))
 
@@ -135,7 +150,12 @@ class MetasponseUtils:
         try:
             resp_json = r.json()
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"
+                ),
+                None,
+            )
 
         # Please specify the status codes here
         if 200 <= r.status_code < 399:
@@ -143,11 +163,18 @@ class MetasponseUtils:
                 api_error = resp_json.get("error") or resp_json.get("validation_errors")
                 if api_error:
                     action_result.add_data(resp_json)
-                    return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error from server: {api_error}"), None)
+                    return RetVal(
+                        action_result.set_status(
+                            phantom.APP_ERROR, f"Error from server: {api_error}"
+                        ),
+                        None,
+                    )
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message))
 
@@ -188,17 +215,27 @@ class MetasponseUtils:
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         # Create a URL to connect to
         url = f"{self._connector.config['base_url'].strip('/')}{endpoint}"
 
         try:
             r = request_func(
-                url, timeout=consts.METASPONSE_REQUEST_DEFAULT_TIMEOUT, verify=self._connector.config.get("verify_server_cert", True), **kwargs
+                url,
+                timeout=consts.METASPONSE_REQUEST_DEFAULT_TIMEOUT,
+                verify=self._connector.config.get("verify_server_cert", True),
+                **kwargs,
             )
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"), resp_json)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"
+                ),
+                resp_json,
+            )
 
         return self._process_response(r, action_result)
 
@@ -206,8 +243,12 @@ class MetasponseUtils:
         try:
             options_dict = json.loads(value)
             if not isinstance(options_dict, dict):
-                return action_result.set_status(phantom.APP_ERROR, consts.METASPONSE_ERROR_JSON_PARSE.format(key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, consts.METASPONSE_ERROR_JSON_PARSE.format(key)
+                ), None
         except Exception:
-            return action_result.set_status(phantom.APP_ERROR, consts.METASPONSE_ERROR_JSON_PARSE.format(key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.METASPONSE_ERROR_JSON_PARSE.format(key)
+            ), None
 
         return phantom.APP_SUCCESS, options_dict

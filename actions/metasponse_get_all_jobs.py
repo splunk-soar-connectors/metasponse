@@ -25,7 +25,9 @@ class GetAllJobs(BaseAction):
     def execute(self):
         """Execute get all jobs action."""
 
-        ret_val, response = self._connector.util.make_rest_call(consts.METASPONSE_GET_ALL_JOBS, self._action_result, headers={})
+        ret_val, response = self._connector.util.make_rest_call(
+            consts.METASPONSE_GET_ALL_JOBS, self._action_result, headers={}
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 

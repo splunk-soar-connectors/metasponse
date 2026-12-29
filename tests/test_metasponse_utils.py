@@ -56,7 +56,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
 
         for case_name, input_value, expected_value, expected_message in test_cases:
             with self.subTest(case=case_name):
-                ret_val, output = self.util.validate_integer(self.action_result, input_value, "delta", True)
+                ret_val, output = self.util.validate_integer(
+                    self.action_result, input_value, "delta", True
+                )
                 self.assertTrue(ret_val)
                 self.assertEqual(output, expected_value)
                 self.assertEqual(self.action_result.get_message(), expected_message)
@@ -64,15 +66,29 @@ class TestValidateIntegerMethod(unittest.TestCase):
     def test_validate_integer_fail(self):
         """Test the failed cases for the validate integer method."""
         test_cases = [
-            ("zero_not_allowed", "0", "Please provide a non-zero positive integer value in the 'delta' parameter"),
-            ("alphanumeric", "abc12", "Please provide a valid integer value in the 'delta' parameter"),
-            ("unicode", "ト日本標準時ﬗ╬⎋⅍ⅎ€", "Please provide a valid integer value in the 'delta' parameter"),
+            (
+                "zero_not_allowed",
+                "0",
+                "Please provide a non-zero positive integer value in the 'delta' parameter",
+            ),
+            (
+                "alphanumeric",
+                "abc12",
+                "Please provide a valid integer value in the 'delta' parameter",
+            ),
+            (
+                "unicode",
+                "ト日本標準時ﬗ╬⎋⅍ⅎ€",
+                "Please provide a valid integer value in the 'delta' parameter",
+            ),
             ("float", "10.5", "Please provide a valid integer value in the 'delta' parameter"),
         ]
 
         for case_name, input_value, expected_message in test_cases:
             with self.subTest(case=case_name):
-                ret_val, output = self.util.validate_integer(self.action_result, input_value, "delta", False)
+                ret_val, output = self.util.validate_integer(
+                    self.action_result, input_value, "delta", False
+                )
                 self.assertFalse(ret_val)
                 self.assertIsNone(output)
                 self.assertEqual(self.action_result.get_message(), expected_message)
@@ -98,7 +114,11 @@ class TestGetErrorMessageFromException(unittest.TestCase):
                 "Error message: Error message unavailable. Please check the asset configuration and|or action parameters",
             ),
             ("exception_with_single_arg", Exception("test message"), "Error message: test message"),
-            ("exception_with_multiple_args", Exception("test code", "test message"), "Error code: test code. Error message: test message"),
+            (
+                "exception_with_multiple_args",
+                Exception("test code", "test message"),
+                "Error code: test code. Error message: test message",
+            ),
         ]
 
         for case_name, input_value, expected_message in test_cases:
@@ -142,9 +162,24 @@ class TestProcessHtmlResponse(unittest.TestCase):
     def test_process_html_response(self):
         """Test the pass and fail cases of process html response method."""
         test_cases = [
-            ("no_response_text", "", False, "Status code: 402, Data from server: Cannot parse error details"),
-            ("normal_response", "Oops!<script>document.getElementById('demo')</script>", False, "Status code: 402, Data from server: Oops!"),
-            ("large_response", "".join([str(i) for i in range(502)]), False, "Error parsing html response"),
+            (
+                "no_response_text",
+                "",
+                False,
+                "Status code: 402, Data from server: Cannot parse error details",
+            ),
+            (
+                "normal_response",
+                "Oops!<script>document.getElementById('demo')</script>",
+                False,
+                "Status code: 402, Data from server: Oops!",
+            ),
+            (
+                "large_response",
+                "".join([str(i) for i in range(502)]),
+                False,
+                "Error parsing html response",
+            ),
         ]
 
         for case_name, response_value, expected_value, expected_message in test_cases:
@@ -160,7 +195,9 @@ class TestProcessHtmlResponse(unittest.TestCase):
     def test_process_response_html_fail(self):
         """Test the _process_response for html response."""
         response_obj = requests.Response()
-        response_obj._content = b"<html><title>Login Page</title><body>Please login to the system.</body></html>"
+        response_obj._content = (
+            b"<html><title>Login Page</title><body>Please login to the system.</body></html>"
+        )
         response_obj.status_code = 200
         response_obj.headers = {"Content-Type": "text/html; charset=utf-8"}
 
@@ -215,7 +252,9 @@ class TestGeneralCases(unittest.TestCase):
 
     def test_make_rest_call_invalid_method(self):
         """Test the make_rest_call with invalid method."""
-        ret_val, response = self.util.make_rest_call("/endpoint", self.action_result, method="invalid_method")
+        ret_val, response = self.util.make_rest_call(
+            "/endpoint", self.action_result, method="invalid_method"
+        )
         self.assertFalse(ret_val)
         self.assertIsNone(response)
         self.assertEqual(self.action_result.get_message(), "Invalid method: invalid_method")
@@ -228,7 +267,10 @@ class TestGeneralCases(unittest.TestCase):
         ret_val, response = self.util.make_rest_call("/endpoint", self.action_result)
         self.assertFalse(ret_val)
         self.assertIsNone(response)
-        self.assertEqual(self.action_result.get_message(), "Error Connecting to server. Details: ('error code', 'error message')")
+        self.assertEqual(
+            self.action_result.get_message(),
+            "Error Connecting to server. Details: ('error code', 'error message')",
+        )
 
     def test_process_response_unknown_fail(self):
         """Test the _process_response for unknown response."""
@@ -240,4 +282,7 @@ class TestGeneralCases(unittest.TestCase):
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
         self.assertIsNone(response)
-        self.assertIn("Can't process response from server. Status Code: 500 Data from server: dummy content", self.action_result.get_message())
+        self.assertIn(
+            "Can't process response from server. Status Code: 500 Data from server: dummy content",
+            self.action_result.get_message(),
+        )

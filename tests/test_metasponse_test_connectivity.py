@@ -42,7 +42,12 @@ class TestConnectivityAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = metasponse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"id": "plugin_id", "name": "plugin_name", "path": "plugin_path", "type": "plugin_type"}
+        mock_get.return_value.json.return_value = {
+            "id": "plugin_id",
+            "name": "plugin_name",
+            "path": "plugin_path",
+            "type": "plugin_type",
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

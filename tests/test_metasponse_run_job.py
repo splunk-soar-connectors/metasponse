@@ -67,7 +67,9 @@ class RunJobAction(unittest.TestCase):
         for builder_id in (".", ".."):
             with self.subTest(builder_id=builder_id):
                 self.test_json["parameters"] = [{"builder_id": builder_id, "template": False}]
-                ret_val = json.loads(self.connector._handle_action(json.dumps(self.test_json), None))
+                ret_val = json.loads(
+                    self.connector._handle_action(json.dumps(self.test_json), None)
+                )
                 self.assertEqual(ret_val["status"], "failed")
 
         mock_post.assert_not_called()
@@ -79,7 +81,9 @@ class RunJobAction(unittest.TestCase):
         Patch the post() to run job.
         """
 
-        self.test_json["parameters"] = [{"builder_id": "xxx-xxxx-xx-xxx-xx", "template": False, "delta": 100}]
+        self.test_json["parameters"] = [
+            {"builder_id": "xxx-xxxx-xx-xxx-xx", "template": False, "delta": 100}
+        ]
 
         mock_post.return_value.status_code = 200
         mock_post.return_value.headers = metasponse_config.DEFAULT_HEADERS
@@ -167,7 +171,9 @@ class RunJobAction(unittest.TestCase):
         Patch the post() to run job.
         """
 
-        self.test_json["parameters"] = [{"builder_id": "xxx-xxxx-xx-xxx-xx", "template": False, "delta": -10}]
+        self.test_json["parameters"] = [
+            {"builder_id": "xxx-xxxx-xx-xxx-xx", "template": False, "delta": -10}
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

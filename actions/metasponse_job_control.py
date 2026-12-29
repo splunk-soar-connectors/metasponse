@@ -25,21 +25,29 @@ class JobControl(BaseAction):
     def execute(self):
         """Execute job control action."""
 
-        ret_val, job_name = self._connector.util.validate_path_segment(self._action_result, self._param["job_name"], "job_name")
+        ret_val, job_name = self._connector.util.validate_path_segment(
+            self._action_result, self._param["job_name"], "job_name"
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         action = self._param.get("action")
 
         if action not in ["pickup", "abort"]:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.METASPONSE_ERROR_INVALID_ACTION_PARAM.format(key="action"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.METASPONSE_ERROR_INVALID_ACTION_PARAM.format(key="action")
+            )
 
         body = {"action": action}
 
         endpoint = consts.METASPONSE_PICK_UP_JOB_GET_JOB_STATUS.format(job_name=job_name)
 
-        ret_val, _ = self._connector.util.make_rest_call(endpoint, self._action_result, method="post", data=body, headers={})
+        ret_val, _ = self._connector.util.make_rest_call(
+            endpoint, self._action_result, method="post", data=body, headers={}
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.METASPONSE_PICKUP_ABORT_JOB_MESSAGE.format(action=action))
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.METASPONSE_PICKUP_ABORT_JOB_MESSAGE.format(action=action)
+        )

@@ -28,7 +28,9 @@ class TestConnectivityAction(BaseAction):
         self._connector.save_progress("Connecting to endpoint")
         self._connector.save_progress("Getting all plugins")
 
-        ret_val, _ = self._connector.util.make_rest_call(consts.METASPONSE_LIST_PLUGINS, self._action_result, headers={})
+        ret_val, _ = self._connector.util.make_rest_call(
+            consts.METASPONSE_LIST_PLUGINS, self._action_result, headers={}
+        )
 
         if phantom.is_fail(ret_val):
             self._connector.save_progress(consts.METASPONSE_ERROR_TEST_CONNECTIVITY)

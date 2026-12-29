@@ -35,9 +35,15 @@ class CreateJobAction(unittest.TestCase):
         self.test_json = dict(metasponse_config.TEST_JSON)
         self.test_json.update({"action": "create job", "identifier": "create_job"})
 
-        self.builder_endpoint = consts.METASPONSE_BUILDER_ENDPOINT.format(builder_id="xxx-xx-xxx-xxx")
-        self.add_option_endpoint = f"{self.builder_endpoint}{consts.METASPONSE_ADD_OPTIONS.format(option_id='op_1')}"
-        self.get_job_status_endpoint = f"{self.builder_endpoint}{consts.METASPONSE_CHECK_JOB_STATUS}"
+        self.builder_endpoint = consts.METASPONSE_BUILDER_ENDPOINT.format(
+            builder_id="xxx-xx-xxx-xxx"
+        )
+        self.add_option_endpoint = (
+            f"{self.builder_endpoint}{consts.METASPONSE_ADD_OPTIONS.format(option_id='op_1')}"
+        )
+        self.get_job_status_endpoint = (
+            f"{self.builder_endpoint}{consts.METASPONSE_CHECK_JOB_STATUS}"
+        )
         self.add_metadata_endpoint = f"{self.builder_endpoint}{consts.METASPONSE_ADD_JOB_METADATA}"
         self.delete_builder_endpoint = f"{self.builder_endpoint}{'.json'}"
         self.add_plugins_endpoint = f"{self.builder_endpoint}{consts.METASPONSE_ADD_PLUGIN}"
@@ -55,9 +61,7 @@ class CreateJobAction(unittest.TestCase):
         self.add_plugins_response_valid = Response()
         self.add_plugins_response_valid.status_code = 200
         self.add_plugins_response_valid.headers = metasponse_config.DEFAULT_HEADERS
-        self.add_plugins_response_valid._content = (
-            b'{"new_options": [{"dummy_options":"dummy_values"}], "update_values": "dummy_values", "optional_errors": []}'
-        )
+        self.add_plugins_response_valid._content = b'{"new_options": [{"dummy_options":"dummy_values"}], "update_values": "dummy_values", "optional_errors": []}'
 
         self.add_options_response_valid = Response()
         self.add_options_response_valid.status_code = 200
@@ -79,12 +83,16 @@ class CreateJobAction(unittest.TestCase):
         Patch the get() to return job status.
         """
 
-        self.test_json["parameters"] = [{"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":"val_1"}'}]
+        self.test_json["parameters"] = [
+            {"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":"val_1"}'}
+        ]
 
         get_job_status_response = Response()
         get_job_status_response.status_code = 200
         get_job_status_response.headers = metasponse_config.DEFAULT_HEADERS
-        get_job_status_response._content = b'{"data": "job_dummy_data", "is_ready": true, "plugin_order":["plugin1"]}'
+        get_job_status_response._content = (
+            b'{"data": "job_dummy_data", "is_ready": true, "plugin_order":["plugin1"]}'
+        )
 
         mock_post.side_effect = [
             self.create_job_response_valid,
@@ -125,7 +133,9 @@ class CreateJobAction(unittest.TestCase):
         Patch the get() to return job status.
         """
 
-        self.test_json["parameters"] = [{"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":"val_1"}'}]
+        self.test_json["parameters"] = [
+            {"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":"val_1"}'}
+        ]
 
         create_job_response = Response()
         create_job_response.status_code = 200
@@ -157,12 +167,16 @@ class CreateJobAction(unittest.TestCase):
         Patch the get() to return job status.
         """
 
-        self.test_json["parameters"] = [{"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":"val_1"}'}]
+        self.test_json["parameters"] = [
+            {"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":"val_1"}'}
+        ]
 
         name_job_response = Response()
         name_job_response.status_code = 400
         name_job_response.headers = metasponse_config.DEFAULT_HEADERS
-        name_job_response._content = b'{"is_name_unique": false, "error": "Job name is not unique.Choose a unique name."}'
+        name_job_response._content = (
+            b'{"is_name_unique": false, "error": "Job name is not unique.Choose a unique name."}'
+        )
 
         mock_post.side_effect = [self.create_job_response_valid, name_job_response]
         mock_delete.side_effect = [self.delete_builder_response]
@@ -197,14 +211,20 @@ class CreateJobAction(unittest.TestCase):
         Patch the get() to return job status.
         """
 
-        self.test_json["parameters"] = [{"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":"val_1"}'}]
+        self.test_json["parameters"] = [
+            {"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":"val_1"}'}
+        ]
 
         add_plugins_response = Response()
         add_plugins_response.status_code = 404
         add_plugins_response.headers = metasponse_config.DEFAULT_HEADERS
         add_plugins_response._content = b'{"error": "plugin not found"}'
 
-        mock_post.side_effect = [self.create_job_response_valid, self.name_job_response_valid, add_plugins_response]
+        mock_post.side_effect = [
+            self.create_job_response_valid,
+            self.name_job_response_valid,
+            add_plugins_response,
+        ]
         mock_delete.side_effect = [self.delete_builder_response]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
@@ -237,7 +257,9 @@ class CreateJobAction(unittest.TestCase):
         Patch the get() to return job status.
         """
 
-        self.test_json["parameters"] = [{"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":"val_1"}'}]
+        self.test_json["parameters"] = [
+            {"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":"val_1"}'}
+        ]
 
         add_options_response = Response()
         add_options_response.status_code = 404
@@ -281,7 +303,9 @@ class CreateJobAction(unittest.TestCase):
         Patch the post() to create job, naming a job, add plugins and options.
         Patch the get() to return job status.
         """
-        self.test_json["parameters"] = [{"job_name": "test_job", "job_plugins": "plugin1", "job_options": "invalid format"}]
+        self.test_json["parameters"] = [
+            {"job_name": "test_job", "job_plugins": "plugin1", "job_options": "invalid format"}
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -296,12 +320,16 @@ class CreateJobAction(unittest.TestCase):
         Patch the post() to create job, naming a job, add plugins and options.
         Patch the get() to return job status.
         """
-        self.test_json["parameters"] = [{"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":""}'}]
+        self.test_json["parameters"] = [
+            {"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":""}'}
+        ]
 
         add_options_response = Response()
         add_options_response.status_code = 200
         add_options_response.headers = metasponse_config.DEFAULT_HEADERS
-        add_options_response._content = b'{"data": "dummy_data", "validation_errors":["missing required option value"]}'
+        add_options_response._content = (
+            b'{"data": "dummy_data", "validation_errors":["missing required option value"]}'
+        )
 
         mock_post.side_effect = [
             self.create_job_response_valid,
@@ -340,7 +368,9 @@ class CreateJobAction(unittest.TestCase):
         Patch the post() to create job, naming a job, add plugins and options.
         Patch the get() to return job status.
         """
-        self.test_json["parameters"] = [{"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":"val_1"}'}]
+        self.test_json["parameters"] = [
+            {"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":"val_1"}'}
+        ]
 
         get_job_status_response = Response()
         get_job_status_response.status_code = 200
@@ -397,7 +427,9 @@ class CreateJobAction(unittest.TestCase):
         Patch the get() to return job status.
         """
 
-        self.test_json["parameters"] = [{"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":"val_1"}'}]
+        self.test_json["parameters"] = [
+            {"job_name": "test_job", "job_plugins": "plugin1", "job_options": '{"op_1":"val_1"}'}
+        ]
 
         get_job_status_response = Response()
         get_job_status_response.status_code = 404

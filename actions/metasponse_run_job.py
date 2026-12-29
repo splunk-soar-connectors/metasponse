@@ -25,7 +25,9 @@ class RunJob(BaseAction):
     def execute(self):
         """Execute run job action."""
 
-        ret_val, builder_id = self._connector.util.validate_path_segment(self._action_result, self._param["builder_id"], "builder_id")
+        ret_val, builder_id = self._connector.util.validate_path_segment(
+            self._action_result, self._param["builder_id"], "builder_id"
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
@@ -34,16 +36,24 @@ class RunJob(BaseAction):
         body = {"template": template}
 
         if delta:
-            ret_val, delta = self._connector.util.validate_integer(self._action_result, delta, "delta", allow_zero=True)
+            ret_val, delta = self._connector.util.validate_integer(
+                self._action_result, delta, "delta", allow_zero=True
+            )
             if phantom.is_fail(ret_val):
                 return self._action_result.get_status()
             body["delta"] = delta
 
         endpoint = consts.METASPONSE_RUN_JOB.format(builder_id=builder_id)
-        ret_val, _ = self._connector.util.make_rest_call(endpoint, self._action_result, method="post", data=body, headers={})
+        ret_val, _ = self._connector.util.make_rest_call(
+            endpoint, self._action_result, method="post", data=body, headers={}
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if template:
-            return self._action_result.set_status(phantom.APP_SUCCESS, consts.METASPONSE_JOB_TEMPLATE_MESSAGE)
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.METASPONSE_JOB_SCHEDULED_MESSAGE)
+            return self._action_result.set_status(
+                phantom.APP_SUCCESS, consts.METASPONSE_JOB_TEMPLATE_MESSAGE
+            )
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.METASPONSE_JOB_SCHEDULED_MESSAGE
+        )

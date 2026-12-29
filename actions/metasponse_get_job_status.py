@@ -25,7 +25,9 @@ class JobStatus(BaseAction):
     def execute(self):
         """Execute get job status action."""
 
-        ret_val, job_name = self._connector.util.validate_path_segment(self._action_result, self._param["job_name"], "job_name")
+        ret_val, job_name = self._connector.util.validate_path_segment(
+            self._action_result, self._param["job_name"], "job_name"
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
@@ -33,9 +35,15 @@ class JobStatus(BaseAction):
 
         endpoint = consts.METASPONSE_PICK_UP_JOB_GET_JOB_STATUS.format(job_name=job_name)
 
-        ret_val, response = self._connector.util.make_rest_call(endpoint, self._action_result, params=params, headers={})
+        ret_val, response = self._connector.util.make_rest_call(
+            endpoint, self._action_result, params=params, headers={}
+        )
         if phantom.is_fail(ret_val):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.METASPONSE_JOB_STATUS_ERROR_MESSAGE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.METASPONSE_JOB_STATUS_ERROR_MESSAGE
+            )
 
         self._action_result.add_data(response)
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.METASPONSE_JOB_STATUS_MESSAGE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.METASPONSE_JOB_STATUS_MESSAGE
+        )

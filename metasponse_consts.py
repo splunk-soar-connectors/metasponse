@@ -13,7 +13,9 @@
 # either express or implied. See the License for the specific language governing permissions
 # and limitations under the License.
 
-METASPONSE_ERROR_ZERO_INT_PARAM = "Please provide a non-zero positive integer value in the '{key}' parameter"
+METASPONSE_ERROR_ZERO_INT_PARAM = (
+    "Please provide a non-zero positive integer value in the '{key}' parameter"
+)
 METASPONSE_ERROR_INVALID_INT_PARAM = "Please provide a valid integer value in the '{key}' parameter"
 METASPONSE_ERROR_INVALID_ACTION_PARAM = "Please provide a valid value in the '{key}' parameter"
 METASPONSE_EMPTY_RESPONSE_STATUS_CODES = [200, 204]
@@ -39,9 +41,13 @@ METASPONSE_JOB_SCHEDULED_MESSAGE = "Job has been scheduled/deployed successfully
 METASPONSE_JOB_TEMPLATE_MESSAGE = "Job has been saved as a template"
 METASPONSE_JOB_STATUS_MESSAGE = "Job status has been fetched successfully"
 METASPONSE_KILL_JOB_MESSAGE = "Job has been deleted successfully"
-METASPONSE_ERROR_MESSAGE_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters"
+METASPONSE_ERROR_MESSAGE_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
+)
 METASPONSE_ERROR_JSON_PARSE = "Unable to parse JSON for '{}' parameter"
-METASPONSE_JOB_CREATED_MESSAGE = "Job has been created successfully, Use the builder id for run the job"
+METASPONSE_JOB_CREATED_MESSAGE = (
+    "Job has been created successfully, Use the builder id for run the job"
+)
 METASPONSE_ERROR_GENERAL_MESSAGE = "Status code: {0}, Data from server: {1}"
 METASPONSE_ERROR_HTML_RESPONSE = "Error parsing html response"
 METASPONSE_JOB_STATUS_ERROR_MESSAGE = "Job not found or job is not currently executing"
