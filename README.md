@@ -1,7 +1,7 @@
 # Metasponse
 
 Publisher: Splunk <br>
-Connector Version: 1.0.5 <br>
+Connector Version: 1.0.6 <br>
 Product Vendor: AIS <br>
 Product Name: Metasponse <br>
 Minimum Product Version: 7.0.0

@@ -1,3 +1,5 @@
-# Bug Fixes
+# Breaking Changes
 
-* Document Splunk SOAR 7.0.0 as the minimum and retire obsolete Python 3.9 runtime metadata.
+# Features
+
+# Bug Fixes
