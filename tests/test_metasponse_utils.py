@@ -281,7 +281,6 @@ class TestGeneralCases(unittest.TestCase):
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
         assert (response) is None
-        self.assertIn(
-            "Can't process response from server. Status Code: 500 Data from server: dummy content",
-            self.action_result.get_message(),
-        )
+        assert (
+            "Can't process response from server. Status Code: 500 Data from server: dummy content"
+        ) in (self.action_result.get_message())
