@@ -203,7 +203,7 @@ class TestProcessHtmlResponse(unittest.TestCase):
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
+        assert (response) is None
 
 
 class TestProcessJsonResponse(unittest.TestCase):
@@ -256,8 +256,8 @@ class TestGeneralCases(unittest.TestCase):
             "/endpoint", self.action_result, method="invalid_method"
         )
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
-        self.assertEqual(self.action_result.get_message(), "Invalid method: invalid_method")
+        assert (response) is None
+        assert (self.action_result.get_message()) == ("Invalid method: invalid_method")
 
     @patch("metasponse_utils.requests.get")
     def test_make_rest_call_throw_exception(self, mock_get):
@@ -266,10 +266,9 @@ class TestGeneralCases(unittest.TestCase):
 
         ret_val, response = self.util.make_rest_call("/endpoint", self.action_result)
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
-        self.assertEqual(
-            self.action_result.get_message(),
-            "Error Connecting to server. Details: ('error code', 'error message')",
+        assert (response) is None
+        assert (self.action_result.get_message()) == (
+            "Error Connecting to server. Details: ('error code', 'error message')"
         )
 
     def test_process_response_unknown_fail(self):
@@ -281,7 +280,7 @@ class TestGeneralCases(unittest.TestCase):
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
+        assert (response) is None
         self.assertIn(
             "Can't process response from server. Status Code: 500 Data from server: dummy content",
             self.action_result.get_message(),
