@@ -7,7 +7,7 @@
     "logo": "logo_metasponse.svg",
     "logo_dark": "logo_metasponse_dark.svg",
     "product_name": "Metasponse",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "publisher": "Splunk",
     "license": "Copyright (c) 2023-2026 Splunk Inc.",
@@ -15,7 +15,7 @@
     "utctime_updated": "2026-08-04T00:11:05.994698Z",
     "package_name": "phantom_metasponse",
     "main_module": "metasponse_connector.py",
-    "min_phantom_version": "5.5.0",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": true,
     "latest_tested_versions": [
         "On Prem v1.6.4.0, January 10, 2023"
@@ -2379,9 +2379,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }
