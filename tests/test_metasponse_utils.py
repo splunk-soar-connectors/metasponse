@@ -35,7 +35,7 @@ class TestRetValClass(unittest.TestCase):
         for case_name, input_val, expected in test_cases:
             with self.subTest(case=case_name):
                 output = RetVal(*input_val)
-                self.assertEqual(output, expected)
+                assert output == expected
 
 
 class TestValidateIntegerMethod(unittest.TestCase):
@@ -59,9 +59,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
                 ret_val, output = self.util.validate_integer(
                     self.action_result, input_value, "delta", True
                 )
-                self.assertTrue(ret_val)
-                self.assertEqual(output, expected_value)
-                self.assertEqual(self.action_result.get_message(), expected_message)
+                assert ret_val
+                assert output == expected_value
+                assert self.action_result.get_message() == expected_message
 
     def test_validate_integer_fail(self):
         """Test the failed cases for the validate integer method."""
@@ -89,9 +89,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
                 ret_val, output = self.util.validate_integer(
                     self.action_result, input_value, "delta", False
                 )
-                self.assertFalse(ret_val)
-                self.assertIsNone(output)
-                self.assertEqual(self.action_result.get_message(), expected_message)
+                assert not ret_val
+                assert output is None
+                assert self.action_result.get_message() == expected_message
 
 
 class TestGetErrorMessageFromException(unittest.TestCase):
@@ -124,7 +124,7 @@ class TestGetErrorMessageFromException(unittest.TestCase):
         for case_name, input_value, expected_message in test_cases:
             with self.subTest(case=case_name):
                 error_text = self.util._get_error_message_from_exception(input_value)
-                self.assertEqual(error_text, expected_message)
+                assert error_text == expected_message
 
 
 class TestProcessEmptyResponse(unittest.TestCase):
@@ -145,8 +145,8 @@ class TestProcessEmptyResponse(unittest.TestCase):
             with self.subTest(case=case_name):
                 self.response.status_code = mock_code
                 status, value = self.util._process_empty_response(self.response, self.action_result)
-                self.assertEqual(status, expected_status)
-                self.assertEqual(value, expected_value)
+                assert status == expected_status
+                assert value == expected_value
 
 
 class TestProcessHtmlResponse(unittest.TestCase):
@@ -188,9 +188,9 @@ class TestProcessHtmlResponse(unittest.TestCase):
                     self.response.text = response_value
                 self.response.status_code = 402
                 status, value = self.util._process_html_response(self.response, self.action_result)
-                self.assertEqual(status, expected_value)
-                self.assertEqual(self.action_result.get_message(), expected_message)
-                self.assertIsNone(value)
+                assert status == expected_value
+                assert self.action_result.get_message() == expected_message
+                assert value is None
 
     def test_process_response_html_fail(self):
         """Test the _process_response for html response."""
@@ -202,7 +202,7 @@ class TestProcessHtmlResponse(unittest.TestCase):
         response_obj.headers = {"Content-Type": "text/html; charset=utf-8"}
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
 
 
@@ -234,8 +234,8 @@ class TestProcessJsonResponse(unittest.TestCase):
                 else:
                     self.response.json.return_value = mock_response
                 status, value = self.util._process_json_response(self.response, self.action_result)
-                self.assertEqual(status, expected_status)
-                self.assertEqual(value, expected_value)
+                assert status == expected_status
+                assert value == expected_value
 
 
 class TestGeneralCases(unittest.TestCase):
@@ -255,7 +255,7 @@ class TestGeneralCases(unittest.TestCase):
         ret_val, response = self.util.make_rest_call(
             "/endpoint", self.action_result, method="invalid_method"
         )
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
         assert (self.action_result.get_message()) == ("Invalid method: invalid_method")
 
@@ -265,7 +265,7 @@ class TestGeneralCases(unittest.TestCase):
         mock_get.side_effect = Exception("error code", "error message")
 
         ret_val, response = self.util.make_rest_call("/endpoint", self.action_result)
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
         assert (self.action_result.get_message()) == (
             "Error Connecting to server. Details: ('error code', 'error message')"
@@ -279,7 +279,7 @@ class TestGeneralCases(unittest.TestCase):
         response_obj.headers = {}
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
         assert (
             "Can't process response from server. Status Code: 500 Data from server: dummy content"

@@ -104,9 +104,9 @@ class CreateJobAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 1
+        assert ret_val["status"] == "success"
 
         mock_post.assert_called_with(
             f"{self.test_json['config']['base_url']}{self.add_option_endpoint}",
@@ -122,8 +122,8 @@ class CreateJobAction(unittest.TestCase):
             verify=False,
             headers={},
         )
-        self.assertEqual(mock_post.call_count, 4)
-        self.assertEqual(mock_get.call_count, 1)
+        assert mock_post.call_count == 4
+        assert mock_get.call_count == 1
 
     def test_create_job_no_builderid_invalid(self, mock_get, mock_post, mock_delete):
         """
@@ -147,9 +147,9 @@ class CreateJobAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"
 
         mock_post.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.METASPONSE_CREATE_JOB}",
@@ -157,7 +157,7 @@ class CreateJobAction(unittest.TestCase):
             verify=False,
             headers={},
         )
-        self.assertEqual(mock_post.call_count, 1)
+        assert mock_post.call_count == 1
 
     def test_create_job_invalid_job_name(self, mock_get, mock_post, mock_delete):
         """
@@ -183,9 +183,9 @@ class CreateJobAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"
 
         mock_post.assert_called_with(
             f"{self.test_json['config']['base_url']}{self.add_metadata_endpoint}",
@@ -200,8 +200,8 @@ class CreateJobAction(unittest.TestCase):
             verify=False,
             headers={},
         )
-        self.assertEqual(mock_post.call_count, 2)
-        self.assertEqual(mock_delete.call_count, 1)
+        assert mock_post.call_count == 2
+        assert mock_delete.call_count == 1
 
     def test_create_job_invalid_plugins(self, mock_get, mock_post, mock_delete):
         """
@@ -229,9 +229,9 @@ class CreateJobAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"
 
         mock_post.assert_called_with(
             f"{self.test_json['config']['base_url']}{self.add_plugins_endpoint}",
@@ -246,8 +246,8 @@ class CreateJobAction(unittest.TestCase):
             verify=False,
             headers={},
         )
-        self.assertEqual(mock_post.call_count, 3)
-        self.assertEqual(mock_delete.call_count, 1)
+        assert mock_post.call_count == 3
+        assert mock_delete.call_count == 1
 
     def test_create_job_invalid_option(self, mock_get, mock_post, mock_delete):
         """
@@ -276,9 +276,9 @@ class CreateJobAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"
 
         mock_post.assert_called_with(
             f"{self.test_json['config']['base_url']}{self.add_option_endpoint}",
@@ -293,8 +293,8 @@ class CreateJobAction(unittest.TestCase):
             verify=False,
             headers={},
         )
-        self.assertEqual(mock_post.call_count, 4)
-        self.assertEqual(mock_delete.call_count, 1)
+        assert mock_post.call_count == 4
+        assert mock_delete.call_count == 1
 
     def test_create_job_invalid_option_value_1(self, mock_get, mock_post, mock_delete):
         """
@@ -341,9 +341,9 @@ class CreateJobAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"
 
         mock_post.assert_called_with(
             f"{self.test_json['config']['base_url']}{self.add_option_endpoint}",
@@ -358,8 +358,8 @@ class CreateJobAction(unittest.TestCase):
             verify=False,
             headers={},
         )
-        self.assertEqual(mock_post.call_count, 4)
-        self.assertEqual(mock_delete.call_count, 1)
+        assert mock_post.call_count == 4
+        assert mock_delete.call_count == 1
 
     def test_create_job_invalid_job_status_1(self, mock_get, mock_post, mock_delete):
         """
@@ -392,9 +392,9 @@ class CreateJobAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"
 
         mock_post.assert_called_with(
             f"{self.test_json['config']['base_url']}{self.add_option_endpoint}",
@@ -415,9 +415,9 @@ class CreateJobAction(unittest.TestCase):
             timeout=consts.METASPONSE_REQUEST_DEFAULT_TIMEOUT,
             verify=False,
         )
-        self.assertEqual(mock_post.call_count, 4)
-        self.assertEqual(mock_get.call_count, 1)
-        self.assertEqual(mock_delete.call_count, 1)
+        assert mock_post.call_count == 4
+        assert mock_get.call_count == 1
+        assert mock_delete.call_count == 1
 
     def test_create_job_invalid_job_status_2(self, mock_get, mock_post, mock_delete):
         """
@@ -447,9 +447,9 @@ class CreateJobAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"
 
         mock_post.assert_called_with(
             f"{self.test_json['config']['base_url']}{self.add_option_endpoint}",
@@ -470,6 +470,6 @@ class CreateJobAction(unittest.TestCase):
             verify=False,
             headers={},
         )
-        self.assertEqual(mock_post.call_count, 4)
-        self.assertEqual(mock_get.call_count, 1)
-        self.assertEqual(mock_delete.call_count, 1)
+        assert mock_post.call_count == 4
+        assert mock_get.call_count == 1
+        assert mock_delete.call_count == 1
