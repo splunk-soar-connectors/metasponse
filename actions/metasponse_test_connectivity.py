@@ -1,4 +1,4 @@
-# File: metasponse_test_connectivity.py
+# This source file is metasponse_test_connectivity.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #

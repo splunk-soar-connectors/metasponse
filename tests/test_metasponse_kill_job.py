@@ -1,4 +1,4 @@
-# File: test_metasponse_kill_job.py
+# This source file is test_metasponse_kill_job.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #

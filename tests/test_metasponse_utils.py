@@ -1,4 +1,4 @@
-# File: test_metasponse_utils.py
+# This source file is test_metasponse_utils.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #

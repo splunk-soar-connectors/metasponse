@@ -1,4 +1,4 @@
-# File: metasponse_get_all_jobs.py
+# This source file is metasponse_get_all_jobs.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #

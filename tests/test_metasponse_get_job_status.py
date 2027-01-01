@@ -1,4 +1,4 @@
-# File: test_metasponse_get_job_status.py
+# This source file is test_metasponse_get_job_status.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #

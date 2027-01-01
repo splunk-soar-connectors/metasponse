@@ -1,4 +1,4 @@
-# File: metasponse_list_plugins.py
+# This source file is metasponse_list_plugins.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #

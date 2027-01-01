@@ -1,4 +1,4 @@
-# File: metasponse_config.py
+# This source file is metasponse_config.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #
